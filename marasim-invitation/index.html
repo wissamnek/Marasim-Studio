@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد وعائشة  | Muhammad &amp; Aaysha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Changa:wght@400;700&family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #D4AF37;
+      --accent-rgb: 212, 175, 55;
+      --ink: #F5F2EB;
+      --env-base: #151412;
+      --font-head-ar: 'Amiri', serif;
+      --font-body-ar: 'Tajawal', sans-serif;
+      --font-head-en: 'Great Vibes', serif;
+      --font-body-en: 'Montserrat', sans-serif;
+      --head-size: 52px;
+      --body-size: 16px;
+      --overlay-alpha: 0.52;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: #08080a; color: var(--ink); font-family: var(--font-body-ar); overflow-x: hidden; }
+    .bg-stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+    .bg-video { width: 100%; height: 100%; object-fit: cover; }
+    .bg-gradient-animated { position: absolute; inset: -15%; animation: drift 16s ease-in-out infinite alternate; }
+    @keyframes drift { 0% { transform: scale(1) translate(-2%, -2%); } 100% { transform: scale(1.08) translate(2%, 2%); } }
+    .bg-scrim { position: fixed; inset: 0; z-index: 1; background: rgba(6, 6, 8, var(--overlay-alpha)); pointer-events: none; }
+    #particles { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+    .shell { position: relative; z-index: 5; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; opacity: 0; transform: translateY(20px); transition: all 1s cubic-bezier(0.16,1,0.3,1); }
+    body.revealed .shell { opacity: 1; transform: none; }
+    .card { width: 100%; max-width: 580px; padding: 40px 26px; border: 1px solid rgba(var(--accent-rgb), 0.36); border-radius: 20px; background: rgba(12,12,16,0.48); backdrop-filter: blur(12px); text-align: center; }
+    .crest { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font-family: 'Cinzel', serif; font-size: 13px; margin-bottom: 16px; direction: ltr; }
+    .head-ar { font-family: var(--font-head-ar); font-size: clamp(30px, 8vw, var(--head-size)); line-height: 1.25; }
+    .head-en { font-family: var(--font-head-en); font-size: clamp(30px, 8vw, var(--head-size)); color: var(--accent); line-height: 1.2; direction: ltr; }
+    .welcome { font-size: var(--body-size); line-height: 1.8; margin: 14px auto; opacity: 0.92; max-width: 460px; }
+    .details { margin: 20px 0; padding: 16px 10px; border-top: 1px solid rgba(var(--accent-rgb),0.25); border-bottom: 1px solid rgba(var(--accent-rgb),0.25); }
+    .date-line { color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px auto; max-width: 360px; direction: ltr; }
+    .cd { padding: 8px; border: 1px solid rgba(var(--accent-rgb),0.25); border-radius: 10px; background: rgba(255,255,255,0.04); }
+    .cd strong { display: block; color: var(--accent); font-size: 19px; font-family: 'Cinzel', serif; }
+    .cd span { font-size: 10px; opacity: 0.75; }
+    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(var(--accent-rgb),0.45); background: rgba(255,255,255,0.07); color: var(--ink); text-decoration: none; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 600; }
+    .btn.primary { background: rgba(var(--accent-rgb),0.22); border-color: var(--accent); }
+    .audio-fab { position: fixed; top: 16px; left: 16px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb),0.45); background: rgba(12,12,16,0.6); color: var(--ink); cursor: pointer; }
+    .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .bars span { width: 2px; height: 4px; background: var(--accent); }
+    .audio-fab.playing .bars span { animation: eq 0.8s ease-in-out infinite; }
+    @keyframes eq { 0%,100% { height: 4px; } 50% { height: 12px; } }
+    .envelope-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #070709; transition: opacity 0.9s ease, visibility 0.9s ease; cursor: pointer; }
+    .envelope-overlay.opened { opacity: 0; visibility: hidden; pointer-events: none; }
+    .env-box { position: relative; width: 320px; height: 210px; perspective: 1200px; }
+    .env-body { position: absolute; inset: 0; background: var(--env-base); border: 1px solid rgba(var(--accent-rgb),0.4); border-radius: 10px; }
+    .env-flap { position: absolute; inset: 0; background: var(--env-base); clip-path: polygon(0 0, 100% 0, 50% 56%); transform-origin: top center; transition: transform 0.85s ease; border-top: 1px solid var(--accent); }
+    .env-box.open .env-flap { transform: rotateX(-175deg); }
+    .seal { position: absolute; top: 52%; left: 50%; transform: translate(-50%,-50%); width: 62px; height: 62px; border-radius: 50%; background: var(--accent); color: #1b1404; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-weight: 700; direction: ltr; transition: opacity 0.3s ease; }
+    .env-box.open .seal { opacity: 0; }
+  </style>
+</head>
+<body class="">
+  <div class="bg-stage"><video class="bg-video" autoplay loop muted playsinline preload="auto"><source src="./assets/video.mp4" type="video/mp4" /></video></div>
+  <div class="bg-scrim"></div>
+  <canvas id="particles"></canvas>
+  <audio id="bg-audio" loop preload="auto" src="./assets/audio.mp3"></audio><button id="audio-toggle" class="audio-fab" type="button"><span class="bars"><span></span><span></span><span></span></span><span id="audio-label">الصوت</span></button>
+
+  <div class="envelope-overlay " id="env-overlay">
+    <div class="env-box" id="env-box">
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="seal">M &amp; A</div>
+    </div>
+    <div>انقر لفتح الدعوة</div>
+  </div>
+
+  <main class="shell">
+    <article class="card">
+      <div class="crest">M &amp; A</div>
+      <div style="display:block;" dir="rtl">
+        <p style="color:var(--accent);margin-bottom:6px;">بكل الحب والسرور</p>
+        <h1 class="head-ar">محمد وعائشة </h1>
+        <p class="welcome">نتشرف بدعوتكم لمشاركتنا أجمل ليالي العمر وحضور حفل زفافنا المبارك.</p>
+      </div>
+      <div style="display:block;" dir="ltr">
+        <p style="color:var(--accent);letter-spacing:0.18em;font-size:11px;text-transform:uppercase;margin:8px 0 4px;">Together with their families</p>
+        <h2 class="head-en">Muhammad &amp; Aaysha</h2>
+        <p class="welcome" style="font-family:var(--font-body-en);">Joyfully invite you to celebrate the beginning of their forever.</p>
+      </div>
+      <div class="details">
+        <div class="date-line" style="display:block;">2027 / 02 / 19</div>
+        <div class="date-line" style="display:block;">February 19, 2027</div>
+        <div>07:30 PM</div>
+        <div style="margin-top:6px;font-weight:600;">قاعة المناسبات </div>
+        <div style="font-size:13px;opacity:0.8;">The Grand Ballroom — The Ritz-Carlton · العراق / بغداد</div>
+      </div>
+      <div class="countdown">
+        <div class="cd"><strong id="d">00</strong><span>يوم</span></div>
+        <div class="cd"><strong id="h">00</strong><span>ساعة</span></div>
+        <div class="cd"><strong id="m">00</strong><span>دقيقة</span></div>
+        <div class="cd"><strong id="s">00</strong><span>ثانية</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="rsvp-btn" type="button">تأكيد الحضور عبر واتساب</button>
+        <div class="row">
+          <a class="btn" href="https://www.google.com/maps/place/%D9%82%D8%A7%D8%B9%D8%A9+%D8%AA%D9%8A%D9%85%D8%A7%D8%B3+%D9%84%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%E2%80%AD/@33.2307357,44.4051874,6917m/data=!3m1!1e3!4m10!1m2!2m1!1z2YLYp9i52Kkg2KfZhNmF2YbYp9iz2KjYp9iqINin2YTYr9mI2LHYqSDYrdmKINin2YTZhdi52YTZhdmK2YY!3m6!1s0x1559d52ef2d9cf5f:0x8863832ec83ddb29!8m2!3d33.2286893!4d44.3989274!15sCj7Zgtin2LnYqSDYp9mE2YXZhtin2LPYqNin2Kog2KfZhNiv2YjYsdipINit2Yog2KfZhNmF2LnZhNmF2YrZhlpAIj7Zgtin2LnYqSDYp9mE2YXZhtin2LPYqNin2Kog2KfZhNiv2YjYsdipINit2Yog2KfZhNmF2LnZhNmF2YrZhpIBDXdlZGRpbmdfdmVudWWaASRDaGREU1VoTk1HOW5TMFZKUTBGblNVTllhbUYxYW5WUlJSQULgAQD6AQQIABAY!16s%2Fg%2F11l5sfyltr?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">الموقع على الخريطة</a>
+          <button class="btn" id="cal-btn" type="button">إضافة للتقويم</button>
+        </div>
+        <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D9%85%D8%AD%D9%85%D8%AF%20%D9%88%D8%B9%D8%A7%D8%A6%D8%B4%D8%A9%20%20%7C%20Muhammad%20%26%20Aaysha&amp;dates=20270219T193000/20270219T233000&amp;location=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%20&amp;details=%D9%86%D8%AA%D8%B4%D8%B1%D9%81%20%D8%A8%D8%AF%D8%B9%D9%88%D8%AA%D9%83%D9%85%20%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%AA%D9%86%D8%A7%20%D8%A3%D8%AC%D9%85%D9%84%20%D9%84%D9%8A%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%B9%D9%85%D8%B1%20%D9%88%D8%AD%D8%B6%D9%88%D8%B1%20%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%D9%86%D8%A7%20%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D9%83." target="_blank" rel="noopener noreferrer">Google Calendar</a>
+      </div>
+      <p style="margin-top:18px;font-size:12px;opacity:0.75;">حضوركم هو أجمل هدية</p>
+    </article>
+  </main>
+
+  <script>
+    const META = {"waPhone": "07000003252", "defaultRsvpMsg": "السلام عليكم، يسعدني تأكيد حضوري لحفل الزفاف.", "icsTitle": "محمد وعائشة  | Muhammad & Aaysha", "icsLocation": "قاعة المناسبات ", "icsDescription": "نتشرف بدعوتكم لمشاركتنا أجمل ليالي العمر وحضور حفل زفافنا المبارك.", "icsStart": "20270219T193000", "icsEnd": "20270219T233000", "targetIso": "2027-02-19T19:30:00", "cardLang": "both", "particlesEnabled": true};
+    const overlay = document.getElementById('env-overlay');
+    const box = document.getElementById('env-box');
+    const audio = document.getElementById('bg-audio');
+    const audioBtn = document.getElementById('audio-toggle');
+
+    if (audio && audioBtn) {
+      audioBtn.addEventListener('click', () => {
+        if (audio.paused) { audio.play(); audioBtn.classList.add('playing'); }
+        else { audio.pause(); audioBtn.classList.remove('playing'); }
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', () => {
+        box.classList.add('open');
+        if (audio) audio.play().then(() => audioBtn && audioBtn.classList.add('playing')).catch(() => {});
+        setTimeout(() => { document.body.classList.add('revealed'); overlay.classList.add('opened'); }, 950);
+      });
+    }
+
+    document.getElementById('rsvp-btn').addEventListener('click', () => {
+      const url = 'https://wa.me/' + META.waPhone + '?text=' + encodeURIComponent(META.defaultRsvpMsg);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('cal-btn').addEventListener('click', () => {
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:' + META.icsStart,'DTEND:' + META.icsEnd,'SUMMARY:' + META.icsTitle,'LOCATION:' + META.icsLocation,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = 'invitation.ics';
+      a.click();
+    });
+
+    setInterval(() => {
+      const diff = Math.max(0, new Date(META.targetIso).getTime() - Date.now());
+      document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }, 1000);
+  </script>
+</body>
+</html>
